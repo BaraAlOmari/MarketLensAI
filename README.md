@@ -308,4 +308,3 @@ The eval scripts need the backend's database and API key. Repeated runs mostly h
 - **Latency.** A new question takes several seconds (filter extraction, reranking and the reply are three model calls). Cached repeats are much faster. Most of the remaining time on a cached search is the network round trip to the database (about 0.3 s each from the development machine); the deployed backend runs in the database's region.
 - **Replies arrive in one piece.** The summary is checked for prices and links before any of it is sent, so it can't type out word by word. The stages stream: filters, cards, then the summary.
 - **Cold starts.** The demo scales to zero to stay free, so the first visit after about five idle minutes waits about 20 seconds while Azure starts the containers. The page wakes the backend as soon as it loads, so most of that passes while you type.
-- **Next:** a final documentation pass.
